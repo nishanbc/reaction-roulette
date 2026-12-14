@@ -1,278 +1,442 @@
 
-/* =====================================
-   REACTION ROULETTE
-   Interactive Game Engine
-===================================== */
-
-
-/* 1. GAME CONTENT */
-
 const reactions = {
-
   highfive: {
-    label: "CERTIFIED W",
-    color: "#fb7185",
-
+    label: "HIGH-FIVE",
+    emoji: ["🙌", "🎉", "😎", "💫"],
     messages: [
-      {
-        emoji: "🏆",
-        title: "BRO, THAT'S A MASSIVE W!",
-        message: "You survived another day of responsibilities, random problems and unexpected plot twists. That's already an achievement."
-      },
-      {
-        emoji: "👑",
-        title: "MAIN CHARACTER ENERGY!",
-        message: "Some people wait for opportunities. You're out here creating your own storyline. Keep going."
-      },
-      {
-        emoji: "💀",
-        title: "YOU ACTUALLY DID IT?",
-        message: "The expectations were low, the plot was unpredictable, but somehow you delivered. Respect."
-      },
-      {
-        emoji: "📈",
-        title: "CHARACTER DEVELOPMENT!",
-        message: "Remember when this felt impossible? Look at you now. The progress is real, even when nobody notices."
-      },
-      {
-        emoji: "🇳🇵",
-        title: "NEPALI LEGEND STATUS!",
-        message: "Electricity may disappear, plans may change and the internet may lag. But your comeback? Unstoppable."
-      }
+      { rarity: "COMMON", title: "Good energy detected!", message: "Whatever you're doing, keep going. Your vibe is contagious." },
+      { rarity: "COMMON", title: "Certified legend!", message: "You just made an ordinary moment a little more extraordinary." },
+      { rarity: "RARE", title: "The universe approves!", message: "Something good is coming. Keep that positive energy alive." },
+      { rarity: "EPIC", title: "Golden energy unlocked!", message: "Not everyone brings this kind of energy. Keep being you." },
+      { rarity: "LEGENDARY", title: "THE MAIN EVENT!", message: "You just won the invisible trophy for being an absolute vibe." }
     ]
   },
-
 
   roast: {
-    label: "FRIENDLY FIRE",
-    color: "#f97316",
-
+    label: "ROAST ME",
+    emoji: ["🔥", "💀", "🌶️", "😂"],
     messages: [
-      {
-        emoji: "💀",
-        title: "YOUR WIFI HAS MORE COMMITMENT.",
-        message: "You said 'five more minutes' three hours ago. Even your alarm has stopped believing in you."
-      },
-      {
-        emoji: "📚",
-        title: "EXAM SEASON FINAL BOSS.",
-        message: "Your syllabus is asking where you've been. At this point, even the textbook is considering a new student."
-      },
-      {
-        emoji: "🫠",
-        title: "BRO IS STILL LOADING.",
-        message: "Your brain has 37 tabs open, 12 are frozen and one is playing music. Nobody knows which."
-      },
-      {
-        emoji: "📱",
-        title: "SCREEN TIME CHAMPION.",
-        message: "You picked up your phone to check one notification. Congratulations, you've discovered three new apps and forgotten why you came."
-      },
-      {
-        emoji: "🗓️",
-        title: "THE TOMORROW SPECIALIST.",
-        message: "Your favourite motivational sentence is 'I'll start tomorrow.' Tomorrow has filed a complaint."
-      }
+      { rarity: "COMMON", title: "A gentle reality check!", message: "Your plans have more plot twists than a TV series." },
+      { rarity: "COMMON", title: "Loading productivity...", message: "Your motivation is currently on a tea break." },
+      { rarity: "RARE", title: "Friendly fire!", message: "You say 'five more minutes' like time is unlimited." },
+      { rarity: "EPIC", title: "Roasted to perfection!", message: "Your brain has 37 tabs open and somehow music is playing from one of them." },
+      { rarity: "LEGENDARY", title: "THE ROAST CHAMPION!", message: "Even your alarm clock has stopped believing in your promises." }
     ]
   },
-
 
   hype: {
-    label: "POWER ACTIVATED",
-    color: "#60a5fa",
-
+    label: "HYPE ME UP",
+    emoji: ["⚡", "🚀", "👑", "🏆"],
     messages: [
-      {
-        emoji: "🚀",
-        title: "YOUR STORY IS STILL LOADING.",
-        message: "Don't judge your entire future by one difficult chapter. You're learning things that your future self will thank you for."
-      },
-      {
-        emoji: "⚡",
-        title: "STOP UNDERESTIMATING YOURSELF.",
-        message: "You don't need everyone to believe in your plans. You need to keep showing up and make your work speak."
-      },
-      {
-        emoji: "🦁",
-        title: "QUIET WORK. LOUD RESULTS.",
-        message: "Not every victory needs an audience. Sometimes the most important progress happens when nobody is watching."
-      },
-      {
-        emoji: "🎯",
-        title: "ONE STEP. THEN ANOTHER.",
-        message: "You don't have to figure out your entire life today. Just make the next decision a good one."
-      },
-      {
-        emoji: "🔥",
-        title: "YOUR COMEBACK IS YOUR BUSINESS.",
-        message: "Forget trying to impress everyone. Build skills, keep your promises to yourself and let your progress do the talking."
-      }
+      { rarity: "COMMON", title: "Your time is coming!", message: "Small steps still move you forward. Keep showing up." },
+      { rarity: "COMMON", title: "Built for the journey!", message: "You don't need to be perfect. You need to keep improving." },
+      { rarity: "RARE", title: "Unstoppable mindset!", message: "Let your discipline speak louder than your excuses." },
+      { rarity: "EPIC", title: "Legend in progress!", message: "The work you're doing today is building the person you'll become." },
+      { rarity: "LEGENDARY", title: "THE WORLD IS YOURS!", message: "Dream big. Stay grounded. Work hard. Make it happen." }
     ]
   },
 
-
   surprise: {
-    label: "UNEXPECTED EVENT",
-    color: "#facc15",
-
+    label: "SURPRISE ME",
+    emoji: ["🎁", "👀", "🌀", "✨"],
     messages: [
-      {
-        emoji: "🔮",
-        title: "A PLOT TWIST IS COMING.",
-        message: "Your next unexpected opportunity might arrive through someone you haven't spoken to in months. Stay open to possibilities."
-      },
-      {
-        emoji: "🎮",
-        title: "SIDE QUEST UNLOCKED!",
-        message: "Today, learn one completely random thing you've never tried before. Your curiosity needs some exercise."
-      },
-      {
-        emoji: "🕵️",
-        title: "SECRET MISSION.",
-        message: "Give someone a genuine compliment today without expecting anything in return. Mission complete when they smile."
-      },
-      {
-        emoji: "🎲",
-        title: "THE UNIVERSE SAID: GO OUTSIDE.",
-        message: "Put your phone away for a little while. The real world has some surprisingly good side quests."
-      },
-      {
-        emoji: "🌟",
-        title: "RARE EVENT DETECTED.",
-        message: "You've unlocked a reminder: your current situation is not the final version of your story."
-      }
+      { rarity: "COMMON", title: "Plot twist!", message: "Your next random conversation might become your favourite memory." },
+      { rarity: "COMMON", title: "Unexpected mission!", message: "Do one small thing today that future-you will appreciate." },
+      { rarity: "RARE", title: "Secret side quest!", message: "Find something interesting around you that you've never noticed before." },
+      { rarity: "EPIC", title: "Mystery unlocked!", message: "Your challenge: make someone laugh today. Mission accepted?" },
+      { rarity: "LEGENDARY", title: "THE UNIVERSE HAS SPOKEN!", message: "This is your sign to try something new, learn something useful, and enjoy the adventure." }
     ]
   }
-
 };
 
-
-/* 2. CONNECT HTML ELEMENTS */
+const rarityWeights = [
+  { name: "COMMON", weight: 60 },
+  { name: "RARE", weight: 25 },
+  { name: "EPIC", weight: 12 },
+  { name: "LEGENDARY", weight: 3 }
+];
 
 const cards = document.querySelectorAll(".reaction-card");
-
 const resultArea = document.getElementById("resultArea");
 const resultCard = document.getElementById("resultCard");
-
 const resultLabel = document.getElementById("resultLabel");
+const resultRarity = document.getElementById("resultRarity");
 const resultEmoji = document.getElementById("resultEmoji");
 const resultTitle = document.getElementById("resultTitle");
 const resultMessage = document.getElementById("resultMessage");
+const effectsLayer = document.getElementById("effectsLayer");
 
 const againButton = document.getElementById("againButton");
+const shareButton = document.getElementById("shareButton");
+const soundToggle = document.getElementById("soundToggle");
+const soundIcon = document.getElementById("soundIcon");
+const toast = document.getElementById("toast");
 
-
-/* 3. GAME STATISTICS */
-
-let totalSpins = 0;
+let lastCategory = null;
 let lastResult = null;
+let soundEnabled = true;
+let audioContext = null;
+let toastTimeout;
 
+// Saved statistics
+const savedStats = JSON.parse(
+  localStorage.getItem("reactionRouletteStats") || "{}"
+);
 
-/* 4. SELECT A RANDOM MESSAGE */
+let stats = {
+  total: savedStats.total || 0,
+  rare: savedStats.rare || 0,
+  legendary: savedStats.legendary || 0
+};
 
-function getRandomMessage(category) {
+updateStats();
 
-  const collection = reactions[category];
+// Sound engine
+function getAudioContext() {
+  if (!soundEnabled) return null;
 
-  if (!collection) {
-    return null;
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return null;
+
+  if (!audioContext) {
+    audioContext = new AudioContextClass();
   }
 
-  const messages = collection.messages;
+  if (audioContext.state === "suspended") {
+    audioContext.resume().catch(() => {});
+  }
 
-  let availableMessages = messages;
+  return audioContext;
+}
 
-  // Avoid repeating the immediately previous result
-  if (messages.length > 1 && lastResult?.category === category) {
+function playTone(frequency, duration, type = "sine", volume = 0.07, delay = 0) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
 
-    availableMessages = messages.filter(
-      message => message !== lastResult.message
+  try {
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(
+      frequency,
+      ctx.currentTime + delay
     );
 
+    gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(
+      volume,
+      ctx.currentTime + delay + 0.02
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      ctx.currentTime + delay + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start(ctx.currentTime + delay);
+    oscillator.stop(ctx.currentTime + delay + duration + 0.03);
+  } catch (error) {
+    console.warn("Sound could not be played:", error);
+  }
+}
+
+function playSound(type) {
+  if (!soundEnabled) return;
+
+  if (type === "click") {
+    playTone(520, 0.09, "sine", 0.035);
   }
 
-  const randomIndex = Math.floor(
-    Math.random() * availableMessages.length
+  if (type === "reveal") {
+    playTone(420, 0.13, "sine", 0.055);
+    playTone(620, 0.18, "sine", 0.055, 0.12);
+    playTone(850, 0.24, "sine", 0.06, 0.25);
+  }
+
+  if (type === "rare") {
+    playTone(550, 0.18, "triangle", 0.06);
+    playTone(740, 0.22, "triangle", 0.06, 0.13);
+    playTone(980, 0.3, "triangle", 0.07, 0.26);
+  }
+
+  if (type === "legendary") {
+    playTone(440, 0.25, "triangle", 0.07);
+    playTone(660, 0.25, "triangle", 0.07, 0.16);
+    playTone(880, 0.35, "triangle", 0.07, 0.32);
+    playTone(1100, 0.45, "sine", 0.07, 0.48);
+  }
+}
+
+// Sound toggle
+function updateSoundButton() {
+  soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+  soundToggle.setAttribute(
+    "aria-label",
+    soundEnabled ? "Mute sound" : "Enable sound"
+  );
+  soundToggle.title = soundEnabled ? "Mute sound" : "Enable sound";
+}
+
+soundToggle.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  updateSoundButton();
+
+  if (soundEnabled) {
+    getAudioContext();
+    playSound("click");
+    showToast("Sound enabled 🔊");
+  } else {
+    showToast("Sound muted 🔇");
+  }
+});
+
+updateSoundButton();
+
+// Random rarity
+function getRandomRarity() {
+  const number = Math.random() * 100;
+  let total = 0;
+
+  for (const rarity of rarityWeights) {
+    total += rarity.weight;
+
+    if (number < total) {
+      return rarity.name;
+    }
+  }
+
+  return "COMMON";
+}
+
+function getRandomItem(array) {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+function getReactionResult(category) {
+  const categoryData = reactions[category];
+  const rarity = getRandomRarity();
+
+  // Choose a message that matches the rarity.
+  const matchingMessages = categoryData.messages.filter(
+    item => item.rarity === rarity
   );
 
-  return availableMessages[randomIndex];
+  const message = getRandomItem(matchingMessages);
+  const emoji = getRandomItem(categoryData.emoji);
 
+  return {
+    category: categoryData.label,
+    rarity,
+    title: message.title,
+    message: message.message,
+    emoji
+  };
 }
 
+// Particles
+function triggerParticles(rarity) {
+  effectsLayer.innerHTML = "";
 
-/* 5. SHOW THE RESULT */
+  const normalParticles = ["✨", "⭐", "💫"];
+  const rareParticles = ["💎", "🌟", "✨", "⚡"];
+  const legendaryParticles = ["👑", "🏆", "🌟", "💎", "✨"];
 
+  let particles = normalParticles;
+  let count = 14;
+
+  if (rarity === "RARE") {
+    particles = rareParticles;
+    count = 20;
+  }
+
+  if (rarity === "EPIC") {
+    particles = rareParticles;
+    count = 26;
+  }
+
+  if (rarity === "LEGENDARY") {
+    particles = legendaryParticles;
+    count = 34;
+  }
+
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement("span");
+    particle.className = "particle";
+    particle.textContent = getRandomItem(particles);
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 60 + Math.random() * 150;
+
+    particle.style.setProperty(
+      "--x",
+      `${Math.cos(angle) * distance}px`
+    );
+
+    particle.style.setProperty(
+      "--y",
+      `${Math.sin(angle) * distance}px`
+    );
+
+    particle.style.setProperty(
+      "--delay",
+      `${Math.random() * 0.2}s`
+    );
+
+    effectsLayer.appendChild(particle);
+  }
+
+  setTimeout(() => {
+    effectsLayer.innerHTML = "";
+  }, 1600);
+}
+
+// Display result
 function showResult(category) {
+  if (!reactions[category]) return;
 
-  const collection = reactions[category];
+  lastCategory = category;
+  lastResult = getReactionResult(category);
 
-  if (!collection) return;
+  resultLabel.textContent = lastResult.category;
+  resultRarity.textContent = lastResult.rarity;
+  resultRarity.dataset.rarity = lastResult.rarity;
 
-  const message = getRandomMessage(category);
+  resultEmoji.textContent = lastResult.emoji;
+  resultTitle.textContent = lastResult.title;
+  resultMessage.textContent = lastResult.message;
 
-  if (!message) return;
+  resultCard.classList.remove("reveal");
+  resultEmoji.classList.remove("animate");
 
-  totalSpins++;
+  // Restart the animations
+  void resultCard.offsetWidth;
 
-  lastResult = {
-    category: category,
-    message: message
-  };
+  resultCard.classList.add("reveal");
+  resultEmoji.classList.add("animate");
 
-  resultLabel.textContent = collection.label;
-  resultEmoji.textContent = message.emoji;
-  resultTitle.textContent = message.title;
-  resultMessage.textContent = message.message;
+  triggerParticles(lastResult.rarity);
 
-  // Change the result card's accent colour
-  resultCard.style.borderColor = collection.color;
+  stats.total++;
 
-  // Show the result section
+  if (
+    lastResult.rarity === "RARE" ||
+    lastResult.rarity === "EPIC"
+  ) {
+    stats.rare++;
+  }
+
+  if (lastResult.rarity === "LEGENDARY") {
+    stats.legendary++;
+  }
+
+  saveStats();
+  updateStats();
+
   resultArea.hidden = false;
 
-  // Replay the result animation
-  resultEmoji.style.animation = "none";
+  if (lastResult.rarity === "LEGENDARY") {
+    playSound("legendary");
+  } else if (lastResult.rarity === "RARE" || lastResult.rarity === "EPIC") {
+    playSound("rare");
+  } else {
+    playSound("reveal");
+  }
 
-  void resultEmoji.offsetWidth;
-
-  resultEmoji.style.animation = "resultPop 0.6s ease both";
-
-  // Bring the result into view
-  resultArea.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
+  setTimeout(() => {
+    resultArea.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 100);
 }
 
-
-/* 6. MAKE REACTION CARDS INTERACTIVE */
-
+// Card clicks
 cards.forEach(card => {
-
   card.addEventListener("click", () => {
-
-    const selectedReaction = card.dataset.reaction;
-
-    showResult(selectedReaction);
-
+    playSound("click");
+    showResult(card.dataset.reaction);
   });
-
 });
 
-
-/* 7. SPIN AGAIN BUTTON */
-
+// Spin again
 againButton.addEventListener("click", () => {
+  if (lastCategory) {
+    playSound("click");
+    showResult(lastCategory);
+  }
+});
 
+// Statistics
+function saveStats() {
+  localStorage.setItem(
+    "reactionRouletteStats",
+    JSON.stringify(stats)
+  );
+}
+
+function updateStats() {
+  document.getElementById("spinCount").textContent = stats.total;
+  document.getElementById("totalSpins").textContent = stats.total;
+  document.getElementById("rareCount").textContent = stats.rare;
+  document.getElementById("legendaryCount").textContent = stats.legendary;
+}
+
+// Share result
+async function shareResult() {
   if (!lastResult) return;
 
-  showResult(lastResult.category);
+  const shareText =
+    `🎲 REACTION ROULETTE\n\n` +
+    `${lastResult.emoji} ${lastResult.category}\n` +
+    `${lastResult.title}\n\n` +
+    `${lastResult.message}\n\n` +
+    `🏆 Rarity: ${lastResult.rarity}\n\n` +
+    `What's your vibe today? Try Reaction Roulette!`;
 
-});
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "My Reaction Roulette Result",
+        text: shareText
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        copyResult(shareText);
+      }
+    }
+  } else {
+    copyResult(shareText);
+  }
+}
 
+async function copyResult(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Result copied! Share it with your friends.");
+  } catch {
+    showToast("Sharing isn't supported in this browser.");
+  }
+}
 
-/* 8. STARTUP MESSAGE */
+shareButton.addEventListener("click", shareResult);
 
-console.log("🎲 Reaction Roulette is ready!");
-console.log("Choose your reaction and let the chaos begin.");
+// Toast notifications
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
+
+console.log("🎲 Reaction Roulette 2.0 loaded!");
+console.log("🔊 Sound engine ready.");
+console.log("✨ Good vibes. Random results. Let's play!");
