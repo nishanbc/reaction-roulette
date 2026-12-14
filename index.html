@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Reaction Roulette | What's Your Vibe?</title>
+
+  <meta name="description" content="One spin. Unexpected reactions. Explore funny surprises, roasts, hype and challenges.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">🎲</span>
+      REACTION<span class="logo-highlight">ROULETTE</span>
+    </a>
+
+    <span class="nav-tag">BETA EXPERIENCE</span>
+  </header>
+
+  <main class="main-container">
+
+    <section class="hero">
+
+      <div class="status-label">
+        <span class="status-dot"></span>
+        YOUR DAILY DOSE OF CHAOS
+      </div>
+
+      <h1>
+        WHAT'S YOUR<br>
+        <span class="gradient-text">VIBE TODAY?</span>
+      </h1>
+
+      <p class="hero-description">
+        No boring quotes. No predictable outcomes.
+        Pick your reaction and see what the universe has prepared for you.
+      </p>
+
+      <div class="instruction">
+        <span>👇</span>
+        CHOOSE YOUR DESTINY
+      </div>
+
+    </section>
+
+    <section class="reaction-grid">
+
+      <button class="reaction-card highfive" data-reaction="highfive">
+        <span class="card-number">01 / 04</span>
+        <span class="reaction-emoji">✋</span>
+        <span class="reaction-name">HIGH-FIVE</span>
+        <span class="reaction-description">
+          You deserve a little celebration.
+        </span>
+        <span class="card-action">LET'S GO ↗</span>
+      </button>
+
+      <button class="reaction-card roast" data-reaction="roast">
+        <span class="card-number">02 / 04</span>
+        <span class="reaction-emoji">🔥</span>
+        <span class="reaction-name">ROAST ME</span>
+        <span class="reaction-description">
+          Ready for some friendly damage?
+        </span>
+        <span class="card-action">I CAN TAKE IT ↗</span>
+      </button>
+
+      <button class="reaction-card hype" data-reaction="hype">
+        <span class="card-number">03 / 04</span>
+        <span class="reaction-emoji">🚀</span>
+        <span class="reaction-name">HYPE ME UP</span>
+        <span class="reaction-description">
+          Activate your main-character energy.
+        </span>
+        <span class="card-action">POWER ME UP ↗</span>
+      </button>
+
+      <button class="reaction-card surprise" data-reaction="surprise">
+        <span class="card-number">04 / 04</span>
+        <span class="reaction-emoji">🎲</span>
+        <span class="reaction-name">SURPRISE ME</span>
+        <span class="reaction-description">
+          Even we don't know what's coming.
+        </span>
+        <span class="card-action">TAKE THE RISK ↗</span>
+      </button>
+
+    </section>
+
+    <section class="result-area" id="resultArea" aria-live="polite" hidden>
+      <div class="result-card" id="resultCard">
+        <span class="result-label" id="resultLabel">YOUR RESULT</span>
+
+        <div class="result-emoji" id="resultEmoji">✨</div>
+
+        <h2 id="resultTitle">Something unexpected!</h2>
+
+        <p id="resultMessage">
+          Your result will appear here.
+        </p>
+
+        <button class="again-button" id="againButton">
+          SPIN AGAIN ↻
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>MADE FOR THE UNPREDICTABLE GENERATION.</p>
+      <span>© 2026 REACTION ROULETTE</span>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
