@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<title>Reaction Roulette 5.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#090b16;--panel:#111528;--panel2:#171d34;--line:#293252;--text:#f4f6ff;--muted:#9ba5c5;--cyan:#55e6ff;--pink:#ff5db1;--gold:#ffd36b;--green:#77f0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#222b58 0%,var(--bg) 55%);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}.shell{max-width:1240px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#7771ff);display:grid;place-items:center;color:#07101c;font-weight:900;font-size:21px;box-shadow:0 0 28px #55e6ff55}.brand h1{font-size:19px;margin:0;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font:11px 'DM Mono';letter-spacing:.16em;margin-top:3px}.header-right{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#11172a;border-radius:999px;padding:9px 13px;color:var(--muted);font-size:12px}.pill b{color:var(--gold)}.sound{background:#1b2440;border:1px solid #3a4b77;border-radius:12px;padding:10px 13px}
+nav{display:flex;gap:8px;overflow:auto;padding:5px 0 15px;scrollbar-width:none}nav button{white-space:nowrap;background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 15px;color:var(--muted);font-weight:600}nav button.active{background:linear-gradient(110deg,#24395a,#35264c);border-color:#6276b8;color:white}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.panel{background:linear-gradient(145deg,#151b31ee,#0e1325f2);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px #0003}.intro{padding:28px;display:flex;flex-direction:column;justify-content:center;min-height:290px}.eyebrow{font:11px 'DM Mono';letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}.intro h2{font-size:clamp(32px,5vw,54px);line-height:1.02;margin:13px 0}.intro p{color:var(--muted);max-width:490px;line-height:1.6;margin:0 0 20px}.gradient-text{background:linear-gradient(90deg,var(--cyan),#b49cff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.primary{background:linear-gradient(100deg,#55dfff,#9b83ff);color:#07101b;font-weight:800;border-radius:12px;padding:13px 18px;box-shadow:0 8px 25px #55dfff25}.secondary{background:#202944;border:1px solid #35456d;border-radius:12px;padding:12px 16px;color:#dce6ff;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap}
+.stage{position:relative;min-height:290px;background:radial-gradient(ellipse at 50% 70%,#34437c66,transparent 55%),linear-gradient(150deg,#151d39,#0b1021);isolation:isolate}.stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}.stage-label{position:absolute;z-index:1;top:17px;left:18px;font:10px 'DM Mono';letter-spacing:.16em;color:#aeb9e0}.stage-bottom{position:absolute;z-index:1;bottom:15px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.char-name{font-size:21px;font-weight:700;text-shadow:0 2px 15px #000}.char-role{font:10px 'DM Mono';color:var(--cyan);letter-spacing:.14em;margin-top:4px}.stage-hint{font-size:11px;color:#b8c2e3;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.stat{padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:#11172a}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:22px;margin-top:4px}
+.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.section-head h3{margin:0;font-size:20px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.char-card{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:17px;text-align:left;transition:.2s}.char-card.selected{border-color:var(--cyan);box-shadow:0 0 0 1px #55e6ff33}.avatar{height:95px;border-radius:13px;background:radial-gradient(circle at 50% 60%,#48568c66,transparent 65%),#0b1020;display:grid;place-items:center;font-size:42px;margin-bottom:12px}.char-card strong{display:block}.char-card small{color:var(--muted);font-size:11px}.tag{display:inline-block;margin-top:9px;color:var(--cyan);font:9px 'DM Mono';letter-spacing:.12em}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.feature{padding:20px}.feature h3{margin:0 0 6px}.feature p{color:var(--muted);font-size:13px;line-height:1.55}.roulette-result{font-size:22px;font-weight:700;min-height:58px;display:grid;place-items:center;text-align:center;padding:10px;color:var(--gold)}.wheel{width:138px;height:138px;margin:12px auto;border-radius:50%;border:8px solid #283454;background:conic-gradient(var(--cyan) 0 25%,#8d79ff 25% 50%,var(--pink) 50% 75%,var(--gold) 75%);display:grid;place-items:center;box-shadow:0 0 28px #7a8cff33}.wheel span{background:#10162a;border-radius:50%;width:65px;height:65px;display:grid;place-items:center;font-size:25px}.center{text-align:center}.hidden{display:none!important}.reward-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.reward{padding:16px;border:1px solid var(--line);border-radius:15px;background:#11172a}.reward .emoji{font-size:27px}.reward strong{display:block;margin:8px 0 3px}.reward small{color:var(--muted)}.locked{opacity:.45;filter:grayscale(1)}
+.game-box{padding:22px;text-align:center}.game-box h3{margin:0}.game-box p{color:var(--muted);font-size:13px}.reaction-pad{margin:18px auto 12px;max-width:430px;min-height:160px;border-radius:18px;background:#17213c;border:1px solid #35466e;display:grid;place-items:center;font-size:23px;font-weight:800;padding:20px;user-select:none}.reaction-pad.ready{background:#153d35;border-color:#4ee6a0}.reaction-pad.go{background:#4b1e39;border-color:#ff5db1}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#e9f4ff;color:#09101f;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 12px 40px #0008;z-index:9;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+footer{text-align:center;color:#697493;font-size:11px;padding:28px 0 12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.stage{min-height:300px}.cards{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.shell{padding:14px}.brand h1{font-size:16px}.pill{display:none}.intro{padding:22px;min-height:260px}.content-grid{grid-template-columns:1fr}.reward-grid{grid-template-columns:repeat(2,1fr)}.stage{min-height:280px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="logo">R</div><div><h1>REACTION ROULETTE <span class="gradient-text">5.0</span></h1><small>PLAY THE UNEXPECTED</small></div></div>
+ <div class="header-right"><div class="pill">⭐ <b id="headerPoints">0</b> points</div><button class="sound" id="soundBtn" aria-label="Toggle sound">🔊 Sound ON</button></div>
+</header>
+<nav id="nav">
+ <button class="active" data-tab="home">⌂ Home</button><button data-tab="characters">◈ Characters</button><button data-tab="dance">♫ Dance Arena</button><button data-tab="roulette">◎ Roulette</button><button data-tab="games">⚡ Mini-games</button><button data-tab="rewards">✦ Rewards</button>
+</nav>
+
+<section id="home" class="tab">
+ <div class="hero">
+  <div class="panel intro"><div class="eyebrow">THE ARCADE EVOLVED</div><h2>Meet your new<br><span class="gradient-text">chaos crew.</span></h2><p>Pick a character, spin the unexpected, hit the dance floor and build your collection. Your next legendary moment is one tap away.</p><div class="actions"><button class="primary" data-go="roulette">SPIN THE ROULETTE ↗</button><button class="secondary" data-go="characters">Meet the crew</button></div></div>
+  <div class="panel stage"><div class="stage-label">LIVE CHARACTER DISPLAY · 3D</div><div id="threeHome"></div><div class="stage-bottom"><div><div class="char-name" id="homeCharName">RO-BO</div><div class="char-role" id="homeCharRole">THE ARCADE HOST</div></div><div class="stage-hint">Tap characters to switch<br>Move your phone to explore</div></div></div>
+ </div>
+ <div class="stats"><div class="stat"><small>TOTAL POINTS</small><strong id="points">0</strong></div><div class="stat"><small>ROULETTE SPINS</small><strong id="spins">0</strong></div><div class="stat"><small>CHARACTERS UNLOCKED</small><strong id="unlocked">1 / 5</strong></div><div class="stat"><small>BEST REACTION</small><strong id="best">--</strong></div></div>
+ <div class="section"><div class="section-head"><div><h3>Choose your character</h3><p>Every character has a different personality.</p></div><button class="secondary" data-go="characters">View all</button></div><div class="cards" id="homeCards"></div></div>
+</section>
+
+<section id="characters" class="tab hidden">
+ <div class="section-head"><div><div class="eyebrow">YOUR CREW</div><h3>Character Universe</h3><p>Choose a character to bring into the arena. Unlock more with points.</p></div></div>
+ <div class="hero"><div class="panel stage"><div class="stage-label">CHARACTER SPOTLIGHT</div><div id="threeCharacters"></div><div class="stage-bottom"><div><div class="char-name" id="spotName">RO-BO</div><div class="char-role" id="spotRole">THE ARCADE HOST</div></div><div class="stage-hint" id="spotStatus">AVAILABLE</div></div></div><div class="panel feature"><h3 id="detailName">RO-BO</h3><p id="detailBio">The friendly host of the arcade. RO-BO keeps the chaos moving and celebrates every win.</p><p><b>Signature move:</b> <span id="detailMove">Victory bounce</span></p><p><b>Personality:</b> <span id="detailPersonality">Playful, curious, confident</span></p><div class="actions"><button class="primary" id="selectCharacter">SELECT CHARACTER</button><button class="secondary" id="unlockCharacter">UNLOCK</button></div></div></div>
+ <div class="section cards" id="characterCards"></div>
+</section>
+
+<section id="dance" class="tab hidden">
+ <div class="section-head"><div><div class="eyebrow">MOVE WITH THE BEAT</div><h3>Dance Arena</h3><p>Choose a dance style and watch your character move. Audio starts only after you press play.</p></div></div>
+ <div class="panel stage" style="min-height:360px"><div class="stage-label">DANCE FLOOR · CHARACTER ANIMATION</div><div id="threeDance"></div><div class="stage-bottom"><div><div class="char-name" id="danceName">RO-BO</div><div class="char-role">DANCE MODE</div></div><div class="stage-hint">Animated 3D character</div></div></div>
+ <div class="panel feature" style="margin-top:14px"><div class="actions"><button class="primary" id="danceBtn">▶ START DANCING</button><button class="secondary" data-dance="bounce">Bounce</button><button class="secondary" data-dance="groove">Groove</button><button class="secondary" data-dance="spin">Spin</button><button class="secondary" id="musicBtn">♫ MUSIC: OFF</button></div><p id="danceStatus">Pick a move. Your character is waiting.</p></div>
+</section>
+
+<section id="roulette" class="tab hidden">
+ <div class="section-head"><div><div class="eyebrow">FATE IS RANDOM</div><h3>Reaction Roulette</h3><p>Spin for a challenge, a compliment, a roast or a surprise.</p></div></div>
+ <div class="content-grid"><div class="panel feature center"><div class="wheel" id="wheel"><span>🎲</span></div><div class="roulette-result" id="rouletteResult">Ready for your next moment?</div><button class="primary" id="spinBtn">SPIN THE WHEEL</button><p>Legendary rarity: 3% base chance. Pity protection guarantees a Legendary on your 30th consecutive non-Legendary spin.</p></div><div class="panel feature"><h3>How it works</h3><p>1. Tap spin to receive a random result.</p><p>2. Earn points and unlock characters.</p><p>3. Legendary results are rare, with a guaranteed reward after 29 misses.</p><p><b>Keep it friendly:</b> roasts are light-hearted and fictional.</p></div></div>
+</section>
+
+<section id="games" class="tab hidden">
+ <div class="section-head"><div><div class="eyebrow">QUICK CHALLENGES</div><h3>Mini-games</h3><p>Short rounds. Quick reactions. Earn points.</p></div></div>
+ <div class="content-grid">
+  <div class="panel game-box"><h3>⚡ Reaction Rush</h3><p>Wait for green, then tap as fast as you can. Don't jump the signal.</p><div class="reaction-pad" id="reactionPad">Press START when ready</div><button class="primary" id="reactionStart">START ROUND</button><p id="reactionInfo">Your best time: --</p></div>
+  <div class="panel game-box"><h3>🧠 Memory Flash</h3><p>Remember the sequence, then repeat it. The sequence grows each round.</p><div class="reaction-pad" id="memoryPad">Ready to test your memory?</div><button class="primary" id="memoryStart">START MEMORY</button><div class="actions" style="justify-content:center;margin-top:12px" id="memoryChoices"></div><p id="memoryInfo">Complete a round to earn points.</p></div>
+ </div>
+</section>
+
+<section id="rewards" class="tab hidden">
+ <div class="section-head"><div><div class="eyebrow">YOUR COLLECTION</div><h3>Reward Gallery</h3><p>Earn points and unlock character badges.</p></div></div>
+ <div class="panel feature"><h3>Collection progress</h3><p id="rewardProgress">1 of 5 characters unlocked.</p><div class="reward-grid" id="rewardGrid"></div></div>
+</section>
+<footer>REACTION ROULETTE 5.0 · Built for fun · Progress is saved on this device</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const characters=[
+ {id:'robo',name:'RO-BO',role:'THE ARCADE HOST',emoji:'🤖',color:0x55dfff,cost:0,bio:'The friendly host of the arcade. RO-BO keeps the chaos moving and celebrates every win.',move:'Victory bounce',personality:'Playful, curious, confident'},
+ {id:'blaze',name:'BLAZE',role:'THE COMEDY SPARK',emoji:'🔥',color:0xff5d9e,cost:180,bio:'Quick with a joke and quicker with a comeback. BLAZE brings comic energy to every round.',move:'Laugh and lean',personality:'Witty, bold, energetic'},
+ {id:'pixel',name:'PIXEL',role:'THE REFLEX ACE',emoji:'👾',color:0x9a83ff,cost:300,bio:'A focused arcade specialist who loves speed, patterns and high scores.',move:'Rapid side-step',personality:'Sharp, competitive, curious'},
+ {id:'wispy',name:'WISPY',role:'THE PUZZLE MIND',emoji:'👻',color:0x77f0b0,cost:450,bio:'A mysterious puzzle lover. WISPY notices details other characters miss.',move:'Floating sway',personality:'Calm, clever, mysterious'},
+ {id:'goldie',name:'GOLDIE',role:'THE LEGENDARY ONE',emoji:'👑',color:0xffd36b,cost:0,bio:'A rare icon of the universe. GOLDIE is a special unlock earned through a Legendary spin.',move:'Royal spin',personality:'Bright, rare, fearless'}
+];
+const roasts=['Your Wi-Fi has more commitment than your plans.','You bring loading-screen energy to a speed challenge.','Even your shadow needs a head start.','Your alarm clock has officially given up.','You are the plot twist nobody predicted.'];
+const hype=['Your next attempt could be your best one.','You have main-character energy today.','Small progress still counts. Keep going.','Your curiosity is a serious superpower.','You showed up. That is a win already.'];
+const surprises=['Do a tiny victory dance.','Pick a new character for your next round.','Take a 10-second focus challenge.','Give someone a genuine compliment.','Invent a name for your next high score.'];
+const $=id=>document.getElementById(id);
+let data={points:0,spins:0,pity:0,best:null,owned:['robo'],selected:'robo',badges:[]};
+try{const saved=JSON.parse(localStorage.getItem('rr50')||'null');if(saved)data={...data,...saved};}catch(e){}
+let soundOn=true,audio=null,musicOn=false,musicTimer=null,selectedDetail='robo',danceMode='bounce',dancing=false;
+function save(){localStorage.setItem('rr50',JSON.stringify(data));renderStats();}
+function renderStats(){$('points').textContent=data.points;$('headerPoints').textContent=data.points;$('spins').textContent=data.spins;$('unlocked').textContent=data.owned.length+' / 5';$('best').textContent=data.best?data.best+' ms':'--';$('rewardProgress').textContent=data.owned.length+' of 5 characters unlocked.';}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900);}
+function current(){return characters.find(c=>c.id===data.selected)||characters[0];}
+function beep(freq=540,duration=.09,type='sine'){if(!soundOn)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);}catch(e){}}
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Sound ON':'🔇 Sound OFF';if(soundOn)beep();};
+function showTab(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='characters')updateDetail();if(tab==='dance'){$('danceName').textContent=current().name;}setTimeout(resizeAll,80);}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showTab(b.dataset.go));
+function selectChar(id){if(!data.owned.includes(id)){toast('Unlock this character first.');return;}data.selected=id;save();updateAllCharacters();toast(characters.find(c=>c.id===id).name+' selected');}
+function unlock(id){const c=characters.find(x=>x.id===id);if(id==='goldie'){toast('Goldie can only be unlocked with a Legendary spin.');return;}if(data.owned.includes(id))return;if(data.points<c.cost){toast('You need '+(c.cost-data.points)+' more points.');return;}data.points-=c.cost;data.owned.push(id);save();updateAllCharacters();updateDetail();toast(c.name+' unlocked!');beep(880,.2);}
+function updateDetail(){const c=characters.find(x=>x.id===selectedDetail)||characters[0];$('detailName').textContent=c.name;$('detailBio').textContent=c.bio;$('detailMove').textContent=c.move;$('detailPersonality').textContent=c.personality;$('spotName').textContent=c.name;$('spotRole').textContent=c.role;$('spotStatus').textContent=data.owned.includes(c.id)?'UNLOCKED':c.id==='goldie'?'LEGENDARY ONLY':c.cost+' POINTS';$('selectCharacter').textContent=data.selected===c.id?'CURRENTLY SELECTED':'SELECT CHARACTER';$('unlockCharacter').classList.toggle('hidden',data.owned.includes(c.id)||c.id==='goldie');}
+function card(c){const owned=data.owned.includes(c.id);return `<button class="char-card ${data.selected===c.id?'selected':''}" data-char="${c.id}"><div class="avatar" style="color:#${c.color.toString(16).padStart(6,'0')}">${c.emoji}</div><strong>${c.name}</strong><small>${owned?'Unlocked':c.id==='goldie'?'Legendary reward':c.cost+' points'}</small><span class="tag">${c.role}</span></button>`;}
+function updateAllCharacters(){$('homeCards').innerHTML=characters.slice(0,4).map(card).join('');$('characterCards').innerHTML=characters.map(card).join('');document.querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>{selectedDetail=b.dataset.char;updateDetail();if(data.owned.includes(selectedDetail))selectChar(selectedDetail);else toast('Unlock '+characters.find(c=>c.id===selectedDetail).name+' to select it.');});$('homeCharName').textContent=current().name;$('homeCharRole').textContent=current().role;$('danceName').textContent=current().name;renderRewards();updateDetail();}
+$('selectCharacter').onclick=()=>selectChar(selectedDetail);$('unlockCharacter').onclick=()=>unlock(selectedDetail);
+function renderRewards(){ $('rewardGrid').innerHTML=characters.map(c=>`<div class="reward ${data.owned.includes(c.id)?'':'locked'}"><div class="emoji">${data.owned.includes(c.id)?c.emoji:'🔒'}</div><strong>${c.name}</strong><small>${data.owned.includes(c.id)?'Collected':c.id==='goldie'?'Win a Legendary spin':c.cost+' points to unlock'}</small></div>`).join('');}
+function addPoints(n){data.points+=n;save();}
+updateAllCharacters();renderStats();
+
+const scenes=[];
+function makeCharacter(color){
+ const group=new THREE.Group();
+ const mat=new THREE.MeshStandardMaterial({color,roughness:.38,metalness:.18});
+ const dark=new THREE.MeshStandardMaterial({color:0x17213b,roughness:.55});
+ const eye=new THREE.MeshStandardMaterial({color:0xeafaff,emissive:0x7bdfff,emissiveIntensity:1.4});
+ const body=new THREE.Mesh(new THREE.SphereGeometry(.72,32,24),mat);body.scale.set(.82,1.05,.62);body.position.y=1.45;group.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.62,32,24),mat);head.position.y=2.45;group.add(head);
+ const visor=new THREE.Mesh(new THREE.SphereGeometry(.43,24,16),dark);visor.scale.set(1.15,.48,.35);visor.position.set(0,2.48,.49);group.add(visor);
+ for(const x of [-.19,.19]){const e=new THREE.Mesh(new THREE.SphereGeometry(.075,16,12),eye);e.position.set(x,2.5,.78);group.add(e);}
+ const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.35,10),dark);antenna.position.y=3.08;group.add(antenna);
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),eye);orb.position.y=3.28;group.add(orb);
+ for(const x of [-.9,.9]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.62,5,12),mat);arm.position.set(x,1.5,0);arm.rotation.z=x<0?-.25:.25;group.add(arm);}
+ for(const x of [-.32,.32]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.6,5,12),dark);leg.position.set(x,.48,0);group.add(leg);}
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.3,.025,8,80),new THREE.MeshBasicMaterial({color:0x55dfff,transparent:true,opacity:.6}));ring.rotation.x=Math.PI/2;ring.position.y=.08;group.add(ring);
+ group.userData={body,head,ring};return group;
+}
+function createScene(id){const host=$(id);if(!host)return;const scene=new THREE.Scene();scene.background=null;const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,2.2,7.7);camera.lookAt(0,1.55,0);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;host.appendChild(renderer.domElement);scene.add(new THREE.HemisphereLight(0xbad8ff,0x18203c,2));const light=new THREE.DirectionalLight(0xffffff,2.3);light.position.set(3,6,5);scene.add(light);const fill=new THREE.PointLight(0x7c6dff,3,12);fill.position.set(-3,2,2);scene.add(fill);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(2.6,64),new THREE.MeshBasicMaterial({color:0x26345e,transparent:true,opacity:.34}));floor.rotation.x=-Math.PI/2;floor.position.y=.02;scene.add(floor);
+ const group=makeCharacter(current().color);scene.add(group);const particles=new THREE.Group();for(let i=0;i<35;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.025,8,8),new THREE.MeshBasicMaterial({color:i%2?0x55e6ff:0xff5db1,transparent:true,opacity:.6}));p.position.set((Math.random()-.5)*6,Math.random()*4,(Math.random()-.5)*2);particles.add(p);}scene.add(particles);
+ const state={host,scene,camera,renderer,group,particles,mode:'idle',start:performance.now(),resize(){const w=host.clientWidth||320,h=host.clientHeight||280;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}};state.resize();scenes.push(state);return state;
+}
+const homeScene=createScene('threeHome'),charScene=createScene('threeCharacters'),danceScene=createScene('threeDance');
+function resizeAll(){scenes.forEach(s=>s.resize());}
+window.addEventListener('resize',resizeAll);
+function refreshModels(){for(const s of scenes){const old=s.group;s.scene.remove(old);s.group=makeCharacter(current().color);s.scene.add(s.group);}}
+function animate(t){requestAnimationFrame(animate);for(const s of scenes){const time=t*.001;const g=s.group;g.rotation.y=Math.sin(time*.7)*.22;if(s.mode==='dance'){g.position.y=.18+Math.abs(Math.sin(time*5))*.38;g.rotation.y=time*1.8;g.rotation.z=Math.sin(time*5)*.16;}else{g.position.y=Math.sin(time*1.7)*.08;g.rotation.z=Math.sin(time*.9)*.035;}g.userData.head.rotation.z=Math.sin(time*1.3)*.06;s.particles.rotation.y=time*.08;s.renderer.render(s.scene,s.camera);}}requestAnimationFrame(animate);
+const originalSelect=selectChar;selectChar=function(id){originalSelect(id);refreshModels();};
+function setDance(mode){danceMode=mode;dancing=true;if(danceScene)danceScene.mode='dance';$('danceBtn').textContent='■ STOP DANCING';$('danceStatus').textContent='Dance style: '+mode.toUpperCase();beep(650,.1);}
+$('danceBtn').onclick=()=>{dancing=!dancing;if(danceScene)danceScene.mode=dancing?'dance':'idle';$('danceBtn').textContent=dancing?'■ STOP DANCING':'▶ START DANCING';$('danceStatus').textContent=dancing?'Dance mode is on.':'Dance mode paused.';beep(500,.08);};
+document.querySelectorAll('[data-dance]').forEach(b=>b.onclick=()=>setDance(b.dataset.dance));
+function musicTick(){if(!musicOn)return;beep([330,392,440,392,494,440][Math.floor(Math.random()*6)],.12,'triangle');musicTimer=setTimeout(musicTick,260);}
+$('musicBtn').onclick=()=>{musicOn=!musicOn;$('musicBtn').textContent='♫ MUSIC: '+(musicOn?'ON':'OFF');if(musicOn){musicTick();}else clearTimeout(musicTimer);};
+
+const results=[
+ {name:'HIGH-FIVE',items:['Give yourself a high-five. You earned it.','Send a high-five to someone nearby.'],points:15},
+ {name:'ROAST ME',items:roasts,points:10},
+ {name:'HYPE ME UP',items:hype,points:15},
+ {name:'SURPRISE ME',items:surprises,points:12}
+];
+let spinning=false;
+$('spinBtn').onclick=()=>{if(spinning)return;spinning=true;$('spinBtn').disabled=true;$('rouletteResult').textContent='The wheel is deciding...';$('wheel').animate([{transform:'rotate(0)'},{transform:'rotate(1080deg)'}],{duration:1100,easing:'cubic-bezier(.12,.7,.2,1)'});setTimeout(()=>{const legendary=data.pity>=29||Math.random()<.03;data.spins++;let message;if(legendary){message='👑 LEGENDARY! GOLDIE joins your crew.';data.pity=0;if(!data.owned.includes('goldie'))data.owned.push('goldie');addPoints(100);}else{data.pity++;const r=results[Math.floor(Math.random()*results.length)];message=r.items[Math.floor(Math.random()*r.items.length)];addPoints(r.points);} $('rouletteResult').textContent=message;save();updateAllCharacters();beep(legendary?990:620,.22);spinning=false;$('spinBtn').disabled=false;},1150);};
+
+let reactionState='idle',reactionTimer=null,reactionStartTime=0;
+$('reactionStart').onclick=()=>{clearTimeout(reactionTimer);reactionState='waiting';$('reactionPad').className='reaction-pad';$('reactionPad').textContent='Wait for GREEN...';$('reactionInfo').textContent='Stay ready. Do not tap early.';$('reactionStart').disabled=true;reactionTimer=setTimeout(()=>{if(reactionState!=='waiting')return;reactionState='go';reactionStartTime=performance.now();$('reactionPad').classList.add('go');$('reactionPad').textContent='TAP NOW!';beep(780,.1);},1200+Math.random()*2600);};
+$('reactionPad').onclick=()=>{if(reactionState==='waiting'){clearTimeout(reactionTimer);reactionState='idle';$('reactionPad').textContent='Too early! Try again.';$('reactionInfo').textContent='Wait for green next time.';$('reactionStart').disabled=false;beep(170,.16,'square');}else if(reactionState==='go'){const ms=Math.round(performance.now()-reactionStartTime);reactionState='idle';$('reactionPad').className='reaction-pad ready';$('reactionPad').textContent=ms+' ms';if(!data.best||ms<data.best)data.best=ms;addPoints(Math.max(5,Math.round(100-ms/8)));$('reactionInfo').textContent='Great response. Best: '+data.best+' ms';$('reactionStart').disabled=false;beep(850,.13);$('best').textContent=data.best+' ms';}};
+let sequence=[],inputSeq=[],memoryBusy=false;
+const colors=[{n:'CYAN',e:'🔵'},{n:'PINK',e:'🩷'},{n:'GOLD',e:'🟡'},{n:'GREEN',e:'🟢'}];
+function showSequence(){memoryBusy=true;$('memoryChoices').innerHTML='';$('memoryPad').textContent='Watch the sequence...';let i=0;const tick=()=>{if(i>=sequence.length){$('memoryPad').textContent='Repeat the sequence';$('memoryChoices').innerHTML=colors.map((c,j)=>`<button class="secondary" data-memory="${j}">${c.e}</button>`).join('');document.querySelectorAll('[data-memory]').forEach(b=>b.onclick=()=>memoryPick(+b.dataset.memory));memoryBusy=false;return;}$('memoryPad').textContent=colors[sequence[i]].e;beep(350+sequence[i]*110,.16);i++;setTimeout(tick,650);};setTimeout(tick,350);}
+function memoryPick(n){if(memoryBusy)return;inputSeq.push(n);if(n!==sequence[inputSeq.length-1]){$('memoryPad').textContent='Not quite. Try a new sequence.';$('memoryChoices').innerHTML='';$('memoryInfo').textContent='Reached level '+sequence.length+'.';sequence=[];inputSeq=[];return;}if(inputSeq.length===sequence.length){addPoints(sequence.length*12);$('memoryPad').textContent='Perfect! +'+(sequence.length*12)+' points';$('memoryInfo').textContent='Level '+sequence.length+' complete.';$('memoryChoices').innerHTML='';sequence=[];inputSeq=[];beep(900,.18);}}
+$('memoryStart').onclick=()=>{if(memoryBusy)return;sequence.push(Math.floor(Math.random()*4));inputSeq=[];showSequence();};
+
+updateAllCharacters();renderStats();
+</script>
+</body>
+</html>
