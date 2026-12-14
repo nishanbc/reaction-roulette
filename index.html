@@ -3,152 +3,148 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090914">
-  <meta name="description" content="Spin your mood. Discover your reaction. Welcome to Reaction Roulette.">
-  <title>Reaction Roulette | What's Your Vibe?</title>
+  <meta name="description" content="Play Reaction Roulette, a fun mini arcade of reactions, memory games and comedy challenges.">
+  <title>Reaction Roulette 3.0 | Mini Arcade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
 
   <header class="navbar">
     <a class="brand" href="#">
-      <span class="brand-icon">🎲</span>
-      <span>REACTION<span class="brand-accent">ROULETTE</span></span>
+      <span>🎲</span>
+      REACTION<span class="brand-purple">ROULETTE</span>
+      <small>3.0</small>
     </a>
-
-    <div class="nav-right">
-      <div class="spin-counter">SPINS <span id="spinCount">0</span></div>
-      <button id="soundToggle" class="sound-toggle" aria-label="Mute sound" title="Mute sound">
-        <span id="soundIcon">🔊</span>
-      </button>
+    <div class="nav-actions">
+      <span class="points-pill">⭐ <b id="points">0</b></span>
+      <button class="sound-button" id="soundToggle" aria-label="Mute sound">🔊</button>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="eyebrow"><span class="live-dot"></span> YOUR DAILY DOSE OF CHAOS</div>
-      <h1>WHAT'S YOUR<br><span class="gradient-text">VIBE TODAY?</span></h1>
-      <p class="hero-description">
-        One tap. One random reaction. Unlimited personality.
-        Let's see what the universe has for you.
-      </p>
-      <div class="hero-tags">
-        <span>✦ RANDOM</span>
-        <span>✦ UNPREDICTABLE</span>
-        <span>✦ FUN</span>
+      <div class="eyebrow"><span class="pulse"></span> THE MINI ARCADE IS OPEN</div>
+      <h1>WELCOME TO<br><span class="gradient">THE CHAOS.</span></h1>
+      <p>Play a game. Test your reflexes. Roast the universe. Unlock legendary reactions.</p>
+      <a class="hero-cta" href="#arcade">EXPLORE THE ARCADE <span>↓</span></a>
+    </section>
+
+    <section class="mascot-panel">
+      <div class="mascot" id="mascot">🤖</div>
+      <div class="mascot-copy">
+        <span class="section-kicker">YOUR ARCADE COMPANION</span>
+        <h2 id="mascotTitle">Hey! I'm RO-BO.</h2>
+        <p id="mascotMessage">Pick a game. I'll be watching your progress. Try not to embarrass yourself. 😎</p>
+      </div>
+      <div class="mascot-orbit">✦</div>
+    </section>
+
+    <section class="guide-panel" id="guidePanel">
+      <div>
+        <span class="section-kicker">FIRST TIME HERE?</span>
+        <h2>Three steps. That's it.</h2>
+      </div>
+      <div class="guide-steps">
+        <div><span>01</span><b>Choose a game</b><small>Pick any arcade challenge.</small></div>
+        <div><span>02</span><b>Play your round</b><small>Follow the instructions on screen.</small></div>
+        <div><span>03</span><b>Earn points</b><small>Collect rewards and beat your records.</small></div>
+      </div>
+      <button class="text-button" id="dismissGuide">GOT IT ✓</button>
+    </section>
+
+    <section class="section" id="arcade">
+      <div class="section-heading">
+        <div><span class="section-kicker">PICK YOUR CHALLENGE</span><h2>The Arcade</h2></div>
+        <span class="small-label">4 GAMES</span>
+      </div>
+
+      <div class="game-grid">
+        <button class="game-card reaction-game" data-game="reaction">
+          <span class="game-icon">⚡</span><span class="game-number">GAME 01</span>
+          <b>REACTION RUSH</b><small>How fast are your reflexes?</small><span class="game-arrow">↗</span>
+        </button>
+        <button class="game-card memory-game" data-game="memory">
+          <span class="game-icon">🧠</span><span class="game-number">GAME 02</span>
+          <b>MEMORY MAYHEM</b><small>Remember the emoji sequence.</small><span class="game-arrow">↗</span>
+        </button>
+        <button class="game-card roast-game" data-game="roast">
+          <span class="game-icon">🔥</span><span class="game-number">GAME 03</span>
+          <b>ROAST ROULETTE</b><small>Comedy has entered the chat.</small><span class="game-arrow">↗</span>
+        </button>
+        <button class="game-card mystery-game" data-game="mystery">
+          <span class="game-icon">🎁</span><span class="game-number">GAME 04</span>
+          <b>MYSTERY BOX</b><small>Open it. Discover your reward.</small><span class="game-arrow">↗</span>
+        </button>
       </div>
     </section>
 
-    <section class="roulette-section">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">CHOOSE YOUR DESTINY</span>
-          <h2>Pick your reaction</h2>
-        </div>
-        <span class="tap-hint">TAP TO SPIN ↗</span>
+    <section class="game-stage" id="gameStage" hidden>
+      <div class="stage-header">
+        <div><span class="section-kicker" id="stageKicker">ARCADE GAME</span><h2 id="stageTitle">Game title</h2></div>
+        <button class="close-button" id="closeGame" aria-label="Close game">✕</button>
       </div>
+      <p class="stage-instructions" id="stageInstructions"></p>
+      <div class="stage-content" id="stageContent"></div>
+      <div class="stage-result" id="stageResult" aria-live="polite"></div>
+    </section>
+
+    <section class="section roulette-section" id="roulette">
+      <div class="section-heading">
+        <div><span class="section-kicker">THE ORIGINAL EXPERIENCE</span><h2>Reaction Roulette</h2></div>
+        <span class="small-label">LUCK + VIBES</span>
+      </div>
+      <p class="section-description">Choose a reaction category and see what fate has planned for you.</p>
 
       <div class="reaction-grid">
-        <button class="reaction-card highfive" data-reaction="highfive">
-          <span class="card-number">01</span>
-          <span class="card-emoji">🙌</span>
-          <span class="card-title">HIGH-FIVE</span>
-          <span class="card-description">Good vibes only. Let's go!</span>
-          <span class="card-arrow">↗</span>
-        </button>
-
-        <button class="reaction-card roast" data-reaction="roast">
-          <span class="card-number">02</span>
-          <span class="card-emoji">🔥</span>
-          <span class="card-title">ROAST ME</span>
-          <span class="card-description">Friendly fire incoming.</span>
-          <span class="card-arrow">↗</span>
-        </button>
-
-        <button class="reaction-card hype" data-reaction="hype">
-          <span class="card-number">03</span>
-          <span class="card-emoji">⚡</span>
-          <span class="card-title">HYPE ME UP</span>
-          <span class="card-description">Main character energy.</span>
-          <span class="card-arrow">↗</span>
-        </button>
-
-        <button class="reaction-card surprise" data-reaction="surprise">
-          <span class="card-number">04</span>
-          <span class="card-emoji">🎁</span>
-          <span class="card-title">SURPRISE ME</span>
-          <span class="card-description">Expect the unexpected.</span>
-          <span class="card-arrow">↗</span>
-        </button>
+        <button class="reaction-card highfive" data-reaction="highfive"><span>🙌</span><b>HIGH-FIVE</b><small>Good vibes only.</small></button>
+        <button class="reaction-card roast" data-reaction="roast"><span>🔥</span><b>ROAST ME</b><small>Friendly fire incoming.</small></button>
+        <button class="reaction-card hype" data-reaction="hype"><span>⚡</span><b>HYPE ME UP</b><small>Main character energy.</small></button>
+        <button class="reaction-card surprise" data-reaction="surprise"><span>🎁</span><b>SURPRISE ME</b><small>Expect the unexpected.</small></button>
       </div>
-    </section>
 
-    <section class="result-section" id="resultArea" aria-live="polite" hidden>
-      <div class="result-card" id="resultCard">
-        <div class="result-topline">
-          <span class="result-label" id="resultLabel">YOUR RESULT</span>
-          <span class="rarity-badge" id="resultRarity">COMMON</span>
+      <div class="legendary-panel">
+        <div class="legendary-top">
+          <div><span class="section-kicker">LEGENDARY HUNT</span><h3>Chasing the crown 👑</h3></div>
+          <b id="pityCount">0 / 30</b>
         </div>
+        <div class="progress-track"><div id="pityProgress"></div></div>
+        <p id="pityMessage">Legendary chance: 3% per spin. A Legendary reward is guaranteed after 30 consecutive non-Legendary spins.</p>
+      </div>
 
-        <div class="visual-stage" id="visualStage">
-          <div class="effects-layer" id="effectsLayer"></div>
-          <div class="result-emoji" id="resultEmoji">✨</div>
-        </div>
-
-        <div class="result-content">
-          <span class="result-overline">THE ROULETTE HAS SPOKEN</span>
-          <h2 id="resultTitle">Your result is here!</h2>
-          <p id="resultMessage">Ready for your reaction?</p>
-        </div>
-
+      <div class="result-card" id="rouletteResult" hidden aria-live="polite">
+        <div class="result-top"><span id="resultCategory">YOUR RESULT</span><span class="rarity" id="resultRarity">COMMON</span></div>
+        <div class="result-visual" id="resultVisual">✨</div>
+        <span class="section-kicker">THE ROULETTE HAS SPOKEN</span>
+        <h2 id="resultTitle">Your result</h2>
+        <p id="resultMessage"></p>
         <div class="result-actions">
-          <button class="primary-button" id="againButton">↻ SPIN AGAIN</button>
-          <button class="secondary-button" id="shareButton">↗ SHARE RESULT</button>
+          <button class="primary-button" id="spinAgain">↻ SPIN AGAIN</button>
+          <button class="secondary-button" id="shareResult">↗ SHARE</button>
         </div>
       </div>
     </section>
 
-    <section class="stats-section">
-      <div class="stats-heading">
-        <span class="section-kicker">YOUR ROULETTE RECORD</span>
-        <h2>The scoreboard</h2>
-      </div>
+    <section class="section stats-section">
+      <div class="section-heading"><div><span class="section-kicker">YOUR ARCADE RECORD</span><h2>Player stats</h2></div></div>
       <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-icon">🎲</span>
-          <strong id="totalSpins">0</strong>
-          <span>TOTAL SPINS</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">🌟</span>
-          <strong id="rareCount">0</strong>
-          <span>RARE FINDS</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">🏆</span>
-          <strong id="legendaryCount">0</strong>
-          <span>LEGENDARIES</span>
-        </div>
+        <div class="stat"><span>🎮</span><b id="gamesPlayed">0</b><small>GAMES PLAYED</small></div>
+        <div class="stat"><span>⭐</span><b id="pointsEarned">0</b><small>POINTS EARNED</small></div>
+        <div class="stat"><span>👑</span><b id="legendaryEarned">0</b><small>LEGENDARIES</small></div>
       </div>
-    </section>
-
-    <section class="how-section">
-      <span class="section-kicker">THE RULES ARE SIMPLE</span>
-      <h2>Four buttons. Endless possibilities.</h2>
-      <p>Pick a category, reveal your result, and share the chaos. Some results are rarer than others. Good luck.</p>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-brand">REACTION<span class="brand-accent">ROULETTE</span></div>
-    <p>Made for random moments and good energy.</p>
-    <span>© 2026 REACTION ROULETTE</span>
+  <footer>
+    <b>REACTION<span>ROULETTE</span> 3.0</b>
+    <p>Random moments. Ridiculous games. Good energy.</p>
+    <small>MADE FOR FUN · PLAY FAIR · BE KIND</small>
   </footer>
 
   <div class="toast" id="toast" role="status"></div>
