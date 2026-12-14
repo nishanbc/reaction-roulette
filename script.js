@@ -642,4 +642,71 @@ function spinRoulette(category) {
 document.querySelectorAll(".reaction-card").forEach(card => {
   card.addEventListener("click", () => {
     sound("click");
-    spinRoulette(card.dataset.reacti
+    spinRoulette(card.dataset.reaction);
+  });
+});
+
+$("spinAgain").addEventListener("click", () => {
+  if (!lastCategory) return;
+  sound("click");
+  spinRoulette(lastCategory);
+});
+
+// ---------------- SHARE RESULT ----------------
+
+$("shareResult").addEventListener("click", async () => {
+  if (!lastResult) return;
+
+  const text =
+    `🎲 REACTION ROULETTE 3.0\n\n` +
+    `${lastResult.emoji} ${lastResult.category}\n` +
+    `${lastResult.title}\n\n` +
+    `${lastResult.message}\n\n` +
+    `🏆 Rarity: ${lastResult.rarity}\n` +
+    `Try your luck and play the arcade!`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "My Reaction Roulette result",
+        text
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") copyShare(text);
+    }
+  } else {
+    copyShare(text);
+  }
+});
+
+async function copyShare(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Result copied. Share it with your friends!");
+  } catch {
+    showToast("Sharing is not supported here.");
+  }
+}
+
+// ---------------- FIRST VISIT GUIDE ----------------
+
+if (localStorage.getItem("rr3GuideSeen") === "yes") {
+  $("guidePanel").hidden = true;
+}
+
+$("dismissGuide").addEventListener("click", () => {
+  $("guidePanel").hidden = true;
+  localStorage.setItem("rr3GuideSeen", "yes");
+  mascot("😎", "You're ready!", "Go on then. Show me what you've got.");
+  sound("success");
+});
+
+// ---------------- INITIAL LOAD ----------------
+
+updateStats();
+
+console.log("🎲 Reaction Roulette 3.0 loaded!");
+console.log("⚡ Reaction Rush ready.");
+console.log("🧠 Memory Mayhem ready.");
+console.log("🔥 Roast Roulette ready.");
+console.log("🎁 Mystery Box ready.");
