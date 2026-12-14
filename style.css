@@ -1,10 +1,14 @@
 
-/* =====================================
-   REACTION ROULETTE
-   Main Visual Design
-===================================== */
-
-/* 1. GLOBAL SETTINGS */
+:root {
+  --bg: #090914;
+  --panel: #121222;
+  --text: #f7f7ff;
+  --muted: #9999b2;
+  --purple: #9b72ff;
+  --pink: #ff62b0;
+  --cyan: #55dfff;
+  --green: #69efb0;
+}
 
 * {
   margin: 0;
@@ -12,491 +16,574 @@
   box-sizing: border-box;
 }
 
-:root {
-  --background: #09090f;
-  --surface: #14141f;
-  --text: #f5f5fa;
-  --muted: #9999aa;
-  --purple: #a78bfa;
-  --pink: #fb7185;
-  --blue: #60a5fa;
-  --yellow: #facc15;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(124, 58, 237, 0.16),
-      transparent 45%
-    ),
-    var(--background);
-
-  color: var(--text);
-  font-family: Inter, Arial, sans-serif;
   overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  position: relative;
 }
 
+button {
+  font: inherit;
+}
 
-/* 2. NAVIGATION BAR */
+.ambient {
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: .14;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ambient-one {
+  background: #8c4dff;
+  top: 100px;
+  left: -200px;
+}
+
+.ambient-two {
+  background: #ff4eaa;
+  right: -200px;
+  top: 500px;
+}
 
 .navbar {
-  width: 100%;
-  min-height: 75px;
-  padding: 20px 8%;
-
+  max-width: 1160px;
+  margin: auto;
+  padding: 24px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  border-bottom: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid rgba(255,255,255,.07);
 }
 
-.logo {
-  color: white;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
   text-decoration: none;
-  font-size: 17px;
-  font-weight: 900;
-  letter-spacing: -0.5px;
+  font: 700 15px "Space Grotesk", sans-serif;
+  letter-spacing: 1px;
 }
 
-.logo-icon {
-  margin-right: 8px;
+.brand-icon {
+  font-size: 25px;
 }
 
-.logo-highlight {
+.brand-accent {
   color: var(--purple);
+  margin-left: 3px;
 }
 
-.nav-tag {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.spin-counter {
   color: var(--muted);
-
-  padding: 9px 13px;
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
 }
 
+.spin-counter span {
+  color: white;
+  margin-left: 6px;
+}
 
-/* 3. MAIN CONTAINER */
+.sound-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  background: #17172a;
+  color: white;
+  cursor: pointer;
+  font-size: 17px;
+  transition: .25s;
+}
 
-.main-container {
-  width: 100%;
-  max-width: 1150px;
+.sound-toggle:hover {
+  background: #292342;
+  transform: scale(1.08);
+}
+
+main {
+  max-width: 1000px;
   margin: auto;
-  padding: 75px 30px 30px;
+  padding: 0 24px;
 }
-
-
-/* 4. HERO SECTION */
 
 .hero {
   text-align: center;
-  max-width: 750px;
-  margin: 0 auto 55px;
-
-  animation: fadeUp 0.8s ease both;
+  padding: 86px 0 72px;
 }
 
-.status-label {
+.eyebrow,
+.section-kicker {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #c4b5fd;
-
-  padding: 11px 16px;
+  padding: 10px 15px;
+  border: 1px solid rgba(155,114,255,.25);
   border-radius: 30px;
-  border: 1px solid rgba(167,139,250,0.3);
-  background: rgba(167,139,250,0.08);
-
-  margin-bottom: 28px;
+  background: rgba(155,114,255,.08);
+  margin-bottom: 26px;
 }
 
-.status-dot {
+.live-dot {
   width: 7px;
   height: 7px;
-  background: #a78bfa;
+  background: var(--green);
   border-radius: 50%;
-  box-shadow: 0 0 12px #a78bfa;
-
-  animation: pulse 1.8s infinite;
+  box-shadow: 0 0 12px var(--green);
 }
 
 .hero h1 {
-  font-size: clamp(42px, 8vw, 82px);
-  font-weight: 1000;
-  line-height: 0.98;
-  letter-spacing: -4px;
+  font: 700 clamp(42px, 8vw, 76px)/1.02 "Space Grotesk", sans-serif;
+  letter-spacing: -3px;
 }
 
 .gradient-text {
-  background: linear-gradient(
-    90deg,
-    #a78bfa,
-    #f472b6,
-    #60a5fa
-  );
-
-  background-size: 200% auto;
+  background: linear-gradient(90deg, #a98aff, #ff72c4, #64dfff);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-
-  animation: gradientMove 5s linear infinite;
 }
 
 .hero-description {
-  max-width: 530px;
-  margin: 25px auto 0;
-
+  max-width: 480px;
+  margin: 22px auto 24px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.8;
 }
 
-.instruction {
-  margin-top: 35px;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #d4d4e0;
+.hero-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #777790;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
 }
 
-.instruction span {
-  margin-right: 8px;
+.roulette-section {
+  padding-bottom: 55px;
 }
 
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 22px;
+}
 
-/* 5. REACTION CARD GRID */
+.section-heading h2,
+.stats-heading h2,
+.how-section h2 {
+  font: 700 26px "Space Grotesk", sans-serif;
+  margin-top: 8px;
+}
+
+.tap-hint {
+  color: #777790;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
 
 .reaction-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 16px;
 }
 
 .reaction-card {
+  min-height: 190px;
   position: relative;
   overflow: hidden;
-
-  min-height: 245px;
-  padding: 27px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
   text-align: left;
+  padding: 23px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 18px;
   color: white;
-
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 22px;
-
-  background: var(--surface);
-
   cursor: pointer;
-  font-family: inherit;
-
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease;
-}
-
-/* Soft decorative light */
-
-.reaction-card::before {
-  content: "";
-  position: absolute;
-
-  width: 180px;
-  height: 180px;
-
-  right: -65px;
-  top: -65px;
-
-  border-radius: 50%;
-  background: var(--glow);
-  filter: blur(65px);
-  opacity: 0.25;
-
-  transition: opacity 0.3s ease;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
 }
 
 .reaction-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--accent);
-  box-shadow: 0 15px 45px var(--shadow);
-}
-
-.reaction-card:hover::before {
-  opacity: 0.55;
+  transform: translateY(-6px);
+  border-color: rgba(255,255,255,.28);
+  box-shadow: 0 15px 40px rgba(0,0,0,.3);
 }
 
 .reaction-card:active {
-  transform: scale(0.97);
-}
-
-.reaction-card:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
+  transform: scale(.98);
 }
 
 .highfive {
-  --accent: #fb7185;
-  --glow: #fb7185;
-  --shadow: rgba(251,113,133,0.12);
+  background: linear-gradient(135deg, #172e38, #17202d);
 }
 
 .roast {
-  --accent: #f97316;
-  --glow: #f97316;
-  --shadow: rgba(249,115,22,0.12);
+  background: linear-gradient(135deg, #3a1d2b, #241923);
 }
 
 .hype {
-  --accent: #60a5fa;
-  --glow: #60a5fa;
-  --shadow: rgba(96,165,250,0.12);
+  background: linear-gradient(135deg, #30234a, #201b34);
 }
 
 .surprise {
-  --accent: #facc15;
-  --glow: #facc15;
-  --shadow: rgba(250,204,21,0.12);
+  background: linear-gradient(135deg, #17372e, #182b2a);
 }
-
-
-/* Card contents */
 
 .card-number {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--muted);
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  color: rgba(255,255,255,.35);
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.reaction-emoji {
-  font-size: 43px;
-  margin: 22px 0 13px;
-
-  transition: transform 0.4s ease;
+.card-emoji {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 17px;
+  transition: transform .3s;
 }
 
-.reaction-card:hover .reaction-emoji {
-  transform: rotate(-12deg) scale(1.2);
+.reaction-card:hover .card-emoji {
+  transform: rotate(-10deg) scale(1.2);
 }
 
-.reaction-name {
-  font-size: 23px;
-  font-weight: 1000;
-  letter-spacing: -0.8px;
+.card-title {
+  display: block;
+  font: 700 19px "Space Grotesk", sans-serif;
+  letter-spacing: .5px;
 }
 
-.reaction-description {
-  color: var(--muted);
+.card-description {
+  display: block;
+  margin-top: 6px;
+  color: rgba(255,255,255,.62);
   font-size: 12px;
-  margin-top: 8px;
 }
 
-.card-action {
-  margin-top: 23px;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-  color: var(--accent);
+.card-arrow {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  font-size: 20px;
+  opacity: .6;
 }
 
-
-/* 6. RESULT SECTION */
-
-.result-area {
-  margin-top: 45px;
-  animation: fadeUp 0.5s ease both;
-}
-
-.result-area[hidden] {
-  display: none;
+.result-section {
+  margin: 15px 0 70px;
 }
 
 .result-card {
   position: relative;
   overflow: hidden;
-
+  padding: 25px;
   text-align: center;
-  padding: 45px 25px;
+  border-radius: 24px;
+  border: 1px solid rgba(155,114,255,.35);
+  background: radial-gradient(ellipse at 50% 0%, rgba(155,114,255,.2), transparent 60%), #151425;
+  box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
 
-  border: 1px solid rgba(167,139,250,0.3);
-  border-radius: 25px;
-
-  background:
-    radial-gradient(
-      circle at top,
-      rgba(167,139,250,0.16),
-      transparent 65%
-    ),
-    #151522;
+.result-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .result-label {
+  color: var(--muted);
   font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: var(--purple);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.rarity-badge {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: rgba(255,255,255,.1);
+  color: #d5d5e7;
+}
+
+.rarity-badge[data-rarity="RARE"] {
+  background: rgba(85,223,255,.15);
+  color: var(--cyan);
+}
+
+.rarity-badge[data-rarity="EPIC"] {
+  background: rgba(155,114,255,.2);
+  color: #c6aaff;
+}
+
+.rarity-badge[data-rarity="LEGENDARY"] {
+  background: rgba(255,198,77,.16);
+  color: #ffd36e;
+}
+
+.visual-stage {
+  height: 170px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: 5px 0;
 }
 
 .result-emoji {
-  font-size: 65px;
-  margin: 25px 0 15px;
-
-  animation: resultPop 0.6s ease both;
+  font-size: 83px;
+  filter: drop-shadow(0 0 25px rgba(155,114,255,.4));
+  position: relative;
+  z-index: 2;
 }
 
-.result-card h2 {
-  font-size: clamp(25px, 5vw, 38px);
-  font-weight: 900;
-  margin-bottom: 14px;
+.result-content {
+  max-width: 620px;
+  margin: 0 auto;
 }
 
-.result-card p {
-  max-width: 550px;
-  margin: auto;
+.result-overline {
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
 
-  color: #c2c2d0;
+.result-content h2 {
+  margin: 12px 0;
+  font: 700 clamp(25px, 5vw, 36px) "Space Grotesk", sans-serif;
+}
+
+.result-content p {
+  color: #b4b3c9;
+  line-height: 1.8;
   font-size: 15px;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 13px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.primary-button {
+  border: 0;
+  background: linear-gradient(90deg, #956cff, #d36bce);
+  color: white;
+}
+
+.secondary-button {
+  border: 1px solid rgba(255,255,255,.2);
+  background: transparent;
+  color: white;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-3px);
+}
+
+.effects-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 19px;
+  animation: burst 1.1s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes burst {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(.4);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1.5) rotate(180deg);
+  }
+}
+
+.reveal {
+  animation: reveal .55s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes reveal {
+  0% { opacity: 0; transform: translateY(20px) scale(.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.result-emoji.animate {
+  animation: emojiPop .6s cubic-bezier(.2,1.6,.4,1);
+}
+
+@keyframes emojiPop {
+  0% { transform: scale(.2) rotate(-30deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.stats-section {
+  padding: 35px 0 65px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 10px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  background: rgba(255,255,255,.025);
+}
+
+.stat-icon {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.stat-card strong {
+  font: 700 28px "Space Grotesk", sans-serif;
+}
+
+.stat-card span:last-child {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 7px;
+}
+
+.how-section {
+  text-align: center;
+  padding: 25px 0 75px;
+}
+
+.how-section p {
+  max-width: 530px;
+  margin: 15px auto 0;
+  color: var(--muted);
+  font-size: 14px;
   line-height: 1.8;
 }
 
-.again-button {
-  margin-top: 30px;
-  padding: 14px 24px;
-
-  border: none;
-  border-radius: 12px;
-
-  background: linear-gradient(90deg, #8b5cf6, #ec4899);
-  color: white;
-
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1px;
-
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.again-button:hover {
-  transform: scale(1.06);
-}
-
-.again-button:active {
-  transform: scale(0.95);
-}
-
-
-/* 7. FOOTER */
-
 .footer {
-  margin-top: 90px;
-  padding: 25px 0;
+  padding: 30px 20px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  text-align: center;
+}
 
-  border-top: 1px solid rgba(255,255,255,0.08);
+.footer-brand {
+  font: 700 14px "Space Grotesk", sans-serif;
+  letter-spacing: 1px;
+}
 
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
+.footer p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 10px 0 17px;
+}
 
-  color: #77778a;
+.footer > span {
+  color: #66667d;
   font-size: 9px;
-  font-weight: 800;
   letter-spacing: 1.5px;
 }
 
-
-/* 8. ANIMATIONS */
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 30px;
+  background: #222139;
+  color: white;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 10;
 }
 
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.45;
-    transform: scale(0.75);
-  }
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
-@keyframes gradientMove {
-  to {
-    background-position: 200% center;
-  }
+[hidden] {
+  display: none !important;
 }
 
-@keyframes resultPop {
-  0% {
-    opacity: 0;
-    transform: scale(0.5) rotate(-15deg);
-  }
-
-  70% {
-    transform: scale(1.15) rotate(5deg);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0);
-  }
-}
-
-
-/* 9. MOBILE RESPONSIVENESS */
-
-@media (max-width: 650px) {
-
+@media (max-width: 600px) {
   .navbar {
-    padding: 18px 20px;
+    padding: 18px 17px;
   }
 
-  .logo {
-    font-size: 14px;
+  .brand {
+    font-size: 12px;
   }
 
-  .nav-tag {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .main-container {
-    padding: 65px 18px 25px;
+  main {
+    padding: 0 17px;
   }
 
   .hero {
-    margin-bottom: 40px;
+    padding: 65px 0 55px;
   }
 
   .hero h1 {
@@ -507,41 +594,84 @@ body {
     font-size: 13px;
   }
 
+  .hero-tags {
+    gap: 10px;
+    font-size: 9px;
+  }
+
+  .section-heading h2,
+  .stats-heading h2,
+  .how-section h2 {
+    font-size: 22px;
+  }
+
   .reaction-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 11px;
   }
 
   .reaction-card {
-    min-height: 210px;
-    padding: 23px;
+    min-height: 165px;
+    padding: 16px;
+    border-radius: 15px;
   }
 
-  .reaction-emoji {
-    font-size: 38px;
-    margin: 17px 0 10px;
+  .card-emoji {
+    font-size: 29px;
+    margin-bottom: 14px;
   }
 
-  .reaction-name {
-    font-size: 21px;
+  .card-title {
+    font-size: 15px;
   }
 
-  .footer {
-    flex-direction: column;
-    text-align: center;
-    line-height: 1.8;
-    margin-top: 60px;
+  .card-description {
+    font-size: 10px;
+    max-width: 120px;
+    line-height: 1.5;
   }
 
+  .card-number {
+    top: 15px;
+    right: 15px;
+  }
+
+  .card-arrow {
+    right: 15px;
+    bottom: 14px;
+  }
+
+  .tap-hint {
+    font-size: 8px;
+  }
+
+  .result-card {
+    padding: 18px 14px;
+  }
+
+  .result-emoji {
+    font-size: 70px;
+  }
+
+  .stats-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 18px 5px;
+  }
+
+  .stat-card strong {
+    font-size: 23px;
+  }
+
+  .stat-card span:last-child {
+    font-size: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
