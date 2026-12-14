@@ -4,121 +4,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="Spin your mood. Discover your reaction. Welcome to Reaction Roulette.">
   <title>Reaction Roulette | What's Your Vibe?</title>
-
-  <meta name="description" content="One spin. Unexpected reactions. Explore funny surprises, roasts, hype and challenges.">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
   <header class="navbar">
-    <a href="#" class="logo">
-      <span class="logo-icon">🎲</span>
-      REACTION<span class="logo-highlight">ROULETTE</span>
+    <a class="brand" href="#">
+      <span class="brand-icon">🎲</span>
+      <span>REACTION<span class="brand-accent">ROULETTE</span></span>
     </a>
 
-    <span class="nav-tag">BETA EXPERIENCE</span>
+    <div class="nav-right">
+      <div class="spin-counter">SPINS <span id="spinCount">0</span></div>
+      <button id="soundToggle" class="sound-toggle" aria-label="Mute sound" title="Mute sound">
+        <span id="soundIcon">🔊</span>
+      </button>
+    </div>
   </header>
 
-  <main class="main-container">
-
+  <main>
     <section class="hero">
-
-      <div class="status-label">
-        <span class="status-dot"></span>
-        YOUR DAILY DOSE OF CHAOS
-      </div>
-
-      <h1>
-        WHAT'S YOUR<br>
-        <span class="gradient-text">VIBE TODAY?</span>
-      </h1>
-
+      <div class="eyebrow"><span class="live-dot"></span> YOUR DAILY DOSE OF CHAOS</div>
+      <h1>WHAT'S YOUR<br><span class="gradient-text">VIBE TODAY?</span></h1>
       <p class="hero-description">
-        No boring quotes. No predictable outcomes.
-        Pick your reaction and see what the universe has prepared for you.
+        One tap. One random reaction. Unlimited personality.
+        Let's see what the universe has for you.
       </p>
+      <div class="hero-tags">
+        <span>✦ RANDOM</span>
+        <span>✦ UNPREDICTABLE</span>
+        <span>✦ FUN</span>
+      </div>
+    </section>
 
-      <div class="instruction">
-        <span>👇</span>
-        CHOOSE YOUR DESTINY
+    <section class="roulette-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">CHOOSE YOUR DESTINY</span>
+          <h2>Pick your reaction</h2>
+        </div>
+        <span class="tap-hint">TAP TO SPIN ↗</span>
       </div>
 
-    </section>
+      <div class="reaction-grid">
+        <button class="reaction-card highfive" data-reaction="highfive">
+          <span class="card-number">01</span>
+          <span class="card-emoji">🙌</span>
+          <span class="card-title">HIGH-FIVE</span>
+          <span class="card-description">Good vibes only. Let's go!</span>
+          <span class="card-arrow">↗</span>
+        </button>
 
-    <section class="reaction-grid">
+        <button class="reaction-card roast" data-reaction="roast">
+          <span class="card-number">02</span>
+          <span class="card-emoji">🔥</span>
+          <span class="card-title">ROAST ME</span>
+          <span class="card-description">Friendly fire incoming.</span>
+          <span class="card-arrow">↗</span>
+        </button>
 
-      <button class="reaction-card highfive" data-reaction="highfive">
-        <span class="card-number">01 / 04</span>
-        <span class="reaction-emoji">✋</span>
-        <span class="reaction-name">HIGH-FIVE</span>
-        <span class="reaction-description">
-          You deserve a little celebration.
-        </span>
-        <span class="card-action">LET'S GO ↗</span>
-      </button>
+        <button class="reaction-card hype" data-reaction="hype">
+          <span class="card-number">03</span>
+          <span class="card-emoji">⚡</span>
+          <span class="card-title">HYPE ME UP</span>
+          <span class="card-description">Main character energy.</span>
+          <span class="card-arrow">↗</span>
+        </button>
 
-      <button class="reaction-card roast" data-reaction="roast">
-        <span class="card-number">02 / 04</span>
-        <span class="reaction-emoji">🔥</span>
-        <span class="reaction-name">ROAST ME</span>
-        <span class="reaction-description">
-          Ready for some friendly damage?
-        </span>
-        <span class="card-action">I CAN TAKE IT ↗</span>
-      </button>
-
-      <button class="reaction-card hype" data-reaction="hype">
-        <span class="card-number">03 / 04</span>
-        <span class="reaction-emoji">🚀</span>
-        <span class="reaction-name">HYPE ME UP</span>
-        <span class="reaction-description">
-          Activate your main-character energy.
-        </span>
-        <span class="card-action">POWER ME UP ↗</span>
-      </button>
-
-      <button class="reaction-card surprise" data-reaction="surprise">
-        <span class="card-number">04 / 04</span>
-        <span class="reaction-emoji">🎲</span>
-        <span class="reaction-name">SURPRISE ME</span>
-        <span class="reaction-description">
-          Even we don't know what's coming.
-        </span>
-        <span class="card-action">TAKE THE RISK ↗</span>
-      </button>
-
-    </section>
-
-    <section class="result-area" id="resultArea" aria-live="polite" hidden>
-      <div class="result-card" id="resultCard">
-        <span class="result-label" id="resultLabel">YOUR RESULT</span>
-
-        <div class="result-emoji" id="resultEmoji">✨</div>
-
-        <h2 id="resultTitle">Something unexpected!</h2>
-
-        <p id="resultMessage">
-          Your result will appear here.
-        </p>
-
-        <button class="again-button" id="againButton">
-          SPIN AGAIN ↻
+        <button class="reaction-card surprise" data-reaction="surprise">
+          <span class="card-number">04</span>
+          <span class="card-emoji">🎁</span>
+          <span class="card-title">SURPRISE ME</span>
+          <span class="card-description">Expect the unexpected.</span>
+          <span class="card-arrow">↗</span>
         </button>
       </div>
     </section>
 
-    <footer class="footer">
-      <p>MADE FOR THE UNPREDICTABLE GENERATION.</p>
-      <span>© 2026 REACTION ROULETTE</span>
-    </footer>
+    <section class="result-section" id="resultArea" aria-live="polite" hidden>
+      <div class="result-card" id="resultCard">
+        <div class="result-topline">
+          <span class="result-label" id="resultLabel">YOUR RESULT</span>
+          <span class="rarity-badge" id="resultRarity">COMMON</span>
+        </div>
 
+        <div class="visual-stage" id="visualStage">
+          <div class="effects-layer" id="effectsLayer"></div>
+          <div class="result-emoji" id="resultEmoji">✨</div>
+        </div>
+
+        <div class="result-content">
+          <span class="result-overline">THE ROULETTE HAS SPOKEN</span>
+          <h2 id="resultTitle">Your result is here!</h2>
+          <p id="resultMessage">Ready for your reaction?</p>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-button" id="againButton">↻ SPIN AGAIN</button>
+          <button class="secondary-button" id="shareButton">↗ SHARE RESULT</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="stats-heading">
+        <span class="section-kicker">YOUR ROULETTE RECORD</span>
+        <h2>The scoreboard</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">🎲</span>
+          <strong id="totalSpins">0</strong>
+          <span>TOTAL SPINS</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🌟</span>
+          <strong id="rareCount">0</strong>
+          <span>RARE FINDS</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🏆</span>
+          <strong id="legendaryCount">0</strong>
+          <span>LEGENDARIES</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <span class="section-kicker">THE RULES ARE SIMPLE</span>
+      <h2>Four buttons. Endless possibilities.</h2>
+      <p>Pick a category, reveal your result, and share the chaos. Some results are rarer than others. Good luck.</p>
+    </section>
   </main>
 
-  <script src="script.js"></script>
+  <footer class="footer">
+    <div class="footer-brand">REACTION<span class="brand-accent">ROULETTE</span></div>
+    <p>Made for random moments and good energy.</p>
+    <span>© 2026 REACTION ROULETTE</span>
+  </footer>
 
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
 </body>
 </html>
